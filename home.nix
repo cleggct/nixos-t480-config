@@ -31,6 +31,13 @@
   #   };
   # };
 
+  programs.bash = {                                   
+    enable = true;                                    
+    shellAliases = {                                  
+      claude = "nix develop /etc/nixos/shells/claude --command claude";                                  
+    };                                                
+  };
+  
   home.packages = with pkgs; [
     htop
     bat
