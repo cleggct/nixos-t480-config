@@ -25,7 +25,7 @@
       url = "github:sodiboo/niri-flake";
     };
     noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
+      url = "github:noctalia-dev/noctalia-shell/5705140d6d686104ba36be94df235be7a9aa4cee"; # pinned to v4: v5 is a rewrite with a new config format
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Silly firefox tui theme    

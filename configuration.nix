@@ -117,6 +117,7 @@
 
   # Install niri from the sodiboo flake
   programs.niri.enable = true;
+  programs.niri.package = pkgs.niri; # from nixpkgs; niri-flake builds are stale
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

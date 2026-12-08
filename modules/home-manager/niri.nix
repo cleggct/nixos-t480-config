@@ -7,7 +7,7 @@ let
 in
 {
   programs.niri = {
-    package = pkgs.niri-unstable;
+    package = pkgs.niri; # from nixpkgs; niri-flake builds are stale
     settings = {
       overview = {
         # backdrop-color = "#11111b";

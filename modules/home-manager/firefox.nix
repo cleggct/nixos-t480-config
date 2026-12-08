@@ -2,6 +2,7 @@
 {
   programs.firefox = {
     enable = true;
+    configPath = ".mozilla/firefox"; # keep existing profile location
 
     profiles = {
       default = {

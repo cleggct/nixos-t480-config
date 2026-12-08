@@ -19,6 +19,7 @@
 
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     accent = "lavender";
   };
@@ -48,7 +49,7 @@
     wl-clipboard
     fastfetch
     fuzzel
-    nvtopPackages.full
+    nvtop
     nixos-icons
   ];
 }
