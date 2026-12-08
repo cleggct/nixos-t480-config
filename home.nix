@@ -8,6 +8,7 @@
     inputs.noctalia.homeModules.default
     # inputs.textfox.homeManagerModules.default
     ./modules/home-manager/firefox.nix
+    ./modules/home-manager/gtk.nix
     ./modules/nixos/catppuccin.nix
     ./modules/home-manager/git.nix
     ./modules/home-manager/helix.nix
