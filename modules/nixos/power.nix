@@ -4,6 +4,7 @@
   services.thermald.enable = false; # disable if using tlp
   services.tlp = {
     enable = true;
+    pd.enable = true; # power-profiles-daemon D-Bus API (Noctalia power profile selector)
     settings = {
       PCIE_ASPM_ON_BAT = "powersupersave";
       RUNTIME_PM_DRIVER_DENYLIST = "mei_me";
