@@ -2,8 +2,8 @@
 {
   programs.kitty = {
     enable = true;
+    themeFile = "gruvbox-dark";
     settings = {
-      # theme = "Catppuccin-Mocha";
       hide_window_decorations = true;
       font_family = "BlexMono Nerd Font";
       font_size = 14;

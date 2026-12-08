@@ -13,10 +13,6 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # stylix = {
     #   url = "github:nix-community/stylix";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -24,15 +20,11 @@
     niri = {
       url = "github:sodiboo/niri-flake";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell/5705140d6d686104ba36be94df235be7a9aa4cee"; # pinned to v4: v5 is a rewrite with a new config format
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # Silly firefox tui theme    
     # textfox.url = "github:adriankarlen/textfox";
   };
 
-  outputs = inputs@{ self, nixpkgs, nur, nixos-hardware, home-manager, catppuccin, niri, ... }: {
+  outputs = inputs@{ self, nixpkgs, nur, nixos-hardware, home-manager, niri, ... }: {
     nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -45,7 +37,6 @@
         {
           nixpkgs.overlays = [ niri.overlays.niri ];
         }        
-        catppuccin.nixosModules.catppuccin
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;

@@ -4,12 +4,9 @@
   home.stateVersion = "25.11";
 
   imports = [
-    inputs.catppuccin.homeModules.catppuccin
-    inputs.noctalia.homeModules.default
     # inputs.textfox.homeManagerModules.default
     ./modules/home-manager/firefox.nix
     ./modules/home-manager/gtk.nix
-    ./modules/nixos/catppuccin.nix
     ./modules/home-manager/git.nix
     ./modules/home-manager/helix.nix
     ./modules/home-manager/kitty.nix
@@ -17,12 +14,6 @@
     ./modules/home-manager/noctalia.nix
   ];
 
-  catppuccin = {
-    enable = true;
-    autoEnable = true;
-    flavor = "mocha";
-    accent = "lavender";
-  };
 
   # textfox = {
   #   enable = true;

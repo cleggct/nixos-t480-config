@@ -6,7 +6,7 @@
   programs.helix = {
     enable = true;
     settings = {
-      # theme = "catppuccin-mocha";
+      theme = "gruvbox";
       editor.true-color = true;
       editor.line-number = "relative";
       editor.cursor-shape = {

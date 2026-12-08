@@ -11,13 +11,18 @@
       ./modules/nixos/hardware.nix
       ./modules/nixos/graphics.nix
       ./modules/nixos/power.nix
-      ./modules/nixos/catppuccin.nix
       ./modules/nixos/fonts.nix
       # ./modules/nixos/stylix.nix
       inputs.niri.nixosModules.niri
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Gruvbox Dark colors for the text console (TTY)
+  console.colors = [
+    "282828" "cc241d" "98971a" "d79921" "458588" "b16286" "689d6a" "a89984"
+    "928374" "fb4934" "b8bb26" "fabd2f" "83a598" "d3869b" "8ec07c" "ebdbb2"
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;

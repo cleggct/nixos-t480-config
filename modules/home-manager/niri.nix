@@ -2,7 +2,7 @@
 
 let
   noctalia = cmd: [
-    "noctalia-shell" "ipc" "call"
+    "noctalia" "msg"
   ] ++ (pkgs.lib.splitString " " cmd);
 in
 {
@@ -20,8 +20,8 @@ in
           width = 1;
           active = {
             gradient = {
-              from = "#f5c2e7";  # catppuccin pink
-              to = "#cba6f7";    # catppuccin mauve
+              from = "#b8bb26";  # gruvbox green
+              to = "#fabd2f";    # gruvbox yellow
               angle = 45;        # gradient angle in degrees
               relative-to = "window";  # or "workspace"
             };
@@ -30,8 +30,8 @@ in
         border = {
           enable = true;
           width = 2;
-          active = { color = "#b4befe"; }; # catppuccin lavender
-          inactive = { color = "#b4befe"; }; # catppuccin lavender
+          active = { color = "#b8bb26"; }; # gruvbox green
+          inactive = { color = "#b8bb26"; }; # gruvbox green
         };
         # Set transparent workspace background color so you see the backdrop at all times.
         background-color = "transparent";
@@ -39,12 +39,19 @@ in
       layer-rules = [
         {
           matches = [
-            { namespace="^noctalia-wallpaper*"; }
+            { namespace="^noctalia-wallpaper"; }
           ];
           place-within-backdrop = true;
         }
       ];
       window-rules = [
+        {
+          # Noctalia settings window floats
+          matches = [ { app-id = "^dev\\.noctalia\\.Noctalia$"; } ];
+          open-floating = true;
+          default-column-width = { fixed = 1080; };
+          default-window-height = { fixed = 920; };
+        }
         {
           geometry-corner-radius = {
             top-left = 6.0;
@@ -110,7 +117,7 @@ in
       binds = with config.lib.niri.actions; {
         # Launch applications
         "Mod+Return".action.spawn = [ "kitty" ];
-        "Mod+D".action.spawn = noctalia "launcher toggle";
+        "Mod+D".action.spawn = noctalia "panel-toggle launcher";
         
         # Window management
         "Mod+Q".action.close-window = [];
@@ -163,12 +170,12 @@ in
         "Ctrl+Print".action.screenshot-window = [];
 
         # System controls (Noctalia integration)
-        "Mod+Escape".action.spawn = noctalia "lockScreen lock";
-        "XF86AudioLowerVolume".action.spawn = noctalia "volume decrease";
-        "XF86AudioRaiseVolume".action.spawn = noctalia "volume increase";
-        "XF86AudioMute".action.spawn = noctalia "volume muteOutput";
-        "XF86MonBrightnessDown".action.spawn = noctalia "brightness decrease";
-        "XF86MonBrightnessUp".action.spawn = noctalia "brightness increase";
+        "Mod+Escape".action.spawn = noctalia "session lock";
+        "XF86AudioLowerVolume".action.spawn = noctalia "volume-down";
+        "XF86AudioRaiseVolume".action.spawn = noctalia "volume-up";
+        "XF86AudioMute".action.spawn = noctalia "volume-mute";
+        "XF86MonBrightnessDown".action.spawn = noctalia "brightness-down";
+        "XF86MonBrightnessUp".action.spawn = noctalia "brightness-up";
         
         # Exit niri
         "Mod+Shift+E".action.quit = [];
@@ -176,7 +183,7 @@ in
       spawn-at-startup = [
         {
           command = [
-            "noctalia-shell"
+            "noctalia"
           ];
         }
       ];

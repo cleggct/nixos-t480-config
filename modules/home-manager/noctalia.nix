@@ -1,76 +1,66 @@
 { pkgs, ... }:
+# Noctalia v5, using home-manager's built-in module and the nixpkgs package (prebuilt).
+# Options: https://docs.noctalia.dev/noctalia/configuration/
+let
+  mono = "BlexMono Nerd Font";
+in
 {
-  # configure options
-  programs.noctalia-shell = {
+  programs.noctalia = {
     enable = true;
+
     settings = {
-      # configure noctalia here
+      shell = {
+        font_family = "IBM Plex Sans";
+        corner_radius_scale = 0.2;
+        avatar_path = "/home/cc/Pictures/flower_purple.jpg";
+        date_format = "%A, %B %-d";
+        panel.borders = false;
+      };
+
+      theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Gruvbox";
+      };
+
+      wallpaper = {
+        enabled = true;
+        default.path = "/home/cc/Pictures/pacific-coast-1961.jpg";
+      };
+
+      location.address = "Oulu, Finland";
+
+      battery.warning_threshold = 30;
+
       bar = {
-        density = "compact";
-        position = "right";
-        showCapsule = false;
-        widgets = {
-          left = [
-            {
-              id = "ControlCenter";
-              useDistroLogo = true;
-            }
-            {
-              id = "Network";
-            }
-            {
-              id = "Bluetooth";
-            }
-          ];
-          center = [
-            {
-              hideUnoccupied = false;
-              id = "Workspace";
-              labelMode = "none";
-            }
-          ];
-          right = [
-            {
-              alwaysShowPercentage = false;
-              id = "Battery";
-              warningThreshold = 30;
-            }
-            {
-              formatHorizontal = "HH:mm";
-              formatVertical = "HH mm";
-              id = "Clock";
-              useMonospacedFont = true;
-              usePrimaryColor = true;
-            }
-          ];
+        order = [ "main" ];
+        main = {
+          position = "right";
+          thickness = 30;
+          capsule = false;
+          start = [ "control-center" "network" "bluetooth" ];
+          center = [ "workspaces" ];
+          end = [ "battery" "clock" ];
         };
       };
-      ui = {
-        fontDefault = "IBM Plex Sans";
-        fontFixed = "BlexMono Nerd Font";
-        boxBorderEnabled = false;
-      };
-      defaultWallpaper = "/home/cc/Pictures/flower_purple_ss.jpg";
-      # wallpaper = {
-      #   enabled = true;
-      #   overviewEnabled = true;
-      #   directory = "/home/cc/Pictures/flower_purple_ss.jpg";
-      #   viewMode = "single";
-      #   fillMode = "crop";
-      # };
-      appLauncher = {
-        terminalCommand = "kitty";
-      };
-      colorSchemes.predefinedScheme = "Catppuccin Lavender";
-      general = {
-        avatarImage = "/home/cc/Pictures/flower_purple.jpg";
-        radiusRatio = 0.2;
-      };
-      location = {
-        monthBeforeDay = true;
-        name = "Oulu, Finland";
+
+      widget = {
+        control-center.custom_image =
+          "${pkgs.nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png";
+        network.show_label = false;
+        workspaces = {
+          show_labels = false;
+          hide_when_empty = false;
+        };
+        battery.peek = true; # percentage on hover
+        clock = {
+          format = "{:%H:%M}";
+          vertical_format = "{:%H\n%M}";
+          color = "primary";
+          font_family = mono;
+        };
       };
     };
-    # this may also be a string or a path to a JSON file.
+
   };
- }
+}
