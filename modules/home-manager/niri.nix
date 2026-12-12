@@ -109,7 +109,7 @@ in
           natural-scroll = true;
       
           # Try adjusting these for gesture sensitivity:
-          accel-speed = 0.3;  # -1.0 to 1.0, higher = faster/more sensitive
+          accel-speed = 0.35;  # -1.0 to 1.0, higher = faster/more sensitive
           accel-profile = "adaptive";  # or "flat"
           middle-emulation = false;
         };
