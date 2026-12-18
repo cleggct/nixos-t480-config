@@ -11,6 +11,7 @@
     ./modules/home-manager/helix.nix
     ./modules/home-manager/ghostty.nix
     ./modules/home-manager/shell.nix
+    ./modules/home-manager/zed.nix
     ./modules/home-manager/niri.nix
     ./modules/home-manager/noctalia.nix
   ];
