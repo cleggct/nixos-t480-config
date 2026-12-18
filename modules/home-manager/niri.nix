@@ -93,11 +93,11 @@ in
         }
         {
           matches = [
-            { app-id = "kitty"; }
+            { app-id = "^com\\.mitchellh\\.ghostty$"; }
           ];
           
           
-          # Fix transparency for kitty
+          # Fix transparency for ghostty
           draw-border-with-background = false;
         }
       ];
@@ -118,7 +118,7 @@ in
       };
       binds = with config.lib.niri.actions; {
         # Launch applications
-        "Mod+Return".action.spawn = [ "kitty" ];
+        "Mod+Return".action.spawn = [ "ghostty" ];
         "Mod+D".action.spawn = noctalia "panel-toggle launcher";
         
         # Window management

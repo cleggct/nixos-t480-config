@@ -122,6 +122,9 @@
 
   # Install niri from the sodiboo flake
   programs.niri.enable = true;
+
+  # fish: completions for system packages (bash stays the login shell)
+  programs.fish.enable = true;
   programs.niri.package = pkgs.niri; # from nixpkgs; niri-flake builds are stale
 
   # List packages installed in system profile. To search, run:
