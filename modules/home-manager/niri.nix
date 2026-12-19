@@ -111,9 +111,9 @@ in
           # Try adjusting these for gesture sensitivity:
           accel-speed = 0.35;  # -1.0 to 1.0, higher = faster/more sensitive
           accel-profile = "adaptive";  # or "flat"
-          middle-emulation = false;
-          # No click zones on the bottom edge: 1-finger click = left, 2 = right, 3 = middle
-          click-method = "clickfinger";
+          # libinput only adds a middle-click zone (bottom centre) when this is off.
+          # On: bottom-left = left, bottom-right = right, both together = middle.
+          middle-emulation = true;
         };
       };
       binds = with config.lib.niri.actions; {
